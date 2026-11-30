@@ -8,7 +8,6 @@
 document.addEventListener('DOMContentLoaded', () => {
   initExperienceCalculator();
   initParticleBackground();
-  initTypewriter();
   initTerminal();
   initArticles();
   initBadges();
@@ -247,56 +246,7 @@ function initParticleBackground() {
 }
 
 /* ==========================================================================
-   2. TYPEWRITER EFFECT
-   ========================================================================== */
-function initTypewriter() {
-  const el = document.getElementById('typed-text');
-  if (!el) return;
-
-  const roles = [
-    'Python | JavaScript | GenAI & Agentic AI',
-    'Core Architecture & Systems',
-    'AI Cybersecurity (OWASP • NIST)',
-    'Senior Full-Stack Engineer',
-    'Application Consultant @ IBM',
-    'Micro-Frontend & Next.js Architect'
-  ];
-
-  let roleIdx = 0;
-  let charIdx = 0;
-  let isDeleting = false;
-  const typeSpeed = 70;
-  const deleteSpeed = 35;
-  const pauseTime = 1800;
-
-  function type() {
-    const current = roles[roleIdx];
-    if (isDeleting) {
-      el.textContent = current.substring(0, charIdx - 1);
-      charIdx--;
-    } else {
-      el.textContent = current.substring(0, charIdx + 1);
-      charIdx++;
-    }
-
-    let delay = isDeleting ? deleteSpeed : typeSpeed;
-
-    if (!isDeleting && charIdx === current.length) {
-      delay = pauseTime;
-      isDeleting = true;
-    } else if (isDeleting && charIdx === 0) {
-      isDeleting = false;
-      roleIdx = (roleIdx + 1) % roles.length;
-      delay = 400;
-    }
-
-    setTimeout(type, delay);
-  }
-  type();
-}
-
-/* ==========================================================================
-   3. INTERACTIVE DEVELOPER CONSOLE / TERMINAL
+   2. INTERACTIVE DEVELOPER CONSOLE / TERMINAL
    ========================================================================== */
 function initTerminal() {
   const termBody = document.getElementById('terminal-body');
@@ -747,7 +697,7 @@ function renderBadgesView() {
 
     const imgMarkup = b.imageUrl
       ? `<img src="${escapeHTML(b.imageUrl)}" alt="${escapeHTML(b.title)}" class="badge-credly-img" width="84" height="84" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='assets/favicon.svg';">`
-      : `<div class="badge-icon-wrap">&#x1F3C5;</div>`;
+      : `<div class="badge-icon-wrap"><span class="material-symbols-outlined" aria-hidden="true">workspace_premium</span></div>`;
 
     card.innerHTML = `
       <div class="badge-header-row">
@@ -787,7 +737,6 @@ function renderBadgePagination(paginationContainer, totalPages, totalItems) {
     if (currentBadgesPage > 1) {
       currentBadgesPage--;
       renderBadgesView();
-      scrollToBadges();
     }
   });
   paginationContainer.appendChild(prevBtn);
@@ -803,7 +752,6 @@ function renderBadgePagination(paginationContainer, totalPages, totalItems) {
       if (currentBadgesPage !== p) {
         currentBadgesPage = p;
         renderBadgesView();
-        scrollToBadges();
       }
     });
     paginationContainer.appendChild(pageBtn);
@@ -820,7 +768,6 @@ function renderBadgePagination(paginationContainer, totalPages, totalItems) {
     if (currentBadgesPage < totalPages) {
       currentBadgesPage++;
       renderBadgesView();
-      scrollToBadges();
     }
   });
   paginationContainer.appendChild(nextBtn);
@@ -859,11 +806,11 @@ function setupBadgeFilters() {
     if (filter === 'all') {
       btn.textContent = `All Badges (${counts.all})`;
     } else if (filter === 'ai') {
-      btn.innerHTML = `&#x1F916; Agentic AI &amp; watsonx (${counts.ai})`;
+      btn.innerHTML = `<span class="material-symbols-outlined" aria-hidden="true">smart_toy</span> Agentic AI &amp; watsonx (${counts.ai})`;
     } else if (filter === 'cloud') {
-      btn.innerHTML = `&#x2601;&#xFE0F; Cloud &amp; Full-Stack (${counts.cloud})`;
+      btn.innerHTML = `<span class="material-symbols-outlined" aria-hidden="true">cloud</span> Cloud &amp; Full-Stack (${counts.cloud})`;
     } else if (filter === 'enterprise') {
-      btn.innerHTML = `&#x1F3DB;&#xFE0F; Enterprise &amp; Agile (${counts.enterprise})`;
+      btn.innerHTML = `<span class="material-symbols-outlined" aria-hidden="true">account_balance</span> Enterprise &amp; Agile (${counts.enterprise})`;
     }
   });
 
